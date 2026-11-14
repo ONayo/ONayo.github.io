@@ -32,15 +32,20 @@
         <div class="post">
             <h2><?=$post['title']?></h2>
             <p class="ppost"><?=$post['text']?></p>
-            <small>Autor: <a id="aautor" href="26_profile.php?id=<?=$autor['ID']?>"><?=$autor['nome']?></a></small>
-        <!--    <img class="photo" src="photo_data/<?=$autor['foto']?>" alt=""> -->
-            <br>
-            <small>Date: <?=$post['date']?></small>
+            <div class="aaa">
+                <div>
+                    <small>Autor: <a id="aautor" href="26_profile.php?id=<?=$autor['ID']?>"><?=$autor['nome']?></a></small>
+        <!--        <img class="photo" src="photo_data/<?=$autor['foto']?>" alt=""> -->
+                <br>
+                <small>Date: <?=$post['date']?></small>
+            </div>
             <?php
             if($autor['ID'] == $_SESSION['id']){
-                echo('<a href="">Delete Post</a>');
+                echo('<a class="delete" href="28_deletepost.php?id='.$post['ID'].'">Delete Post</a>');
             }
             ?>
+            <small></small>
+            </div>
         </div>
  
  <?php
