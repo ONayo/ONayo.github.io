@@ -9,9 +9,9 @@ if($pessoa['genero'] == 0){
     $genero = 'Did not say';
 }else if($pessoa['genero'] == 1){
     $genero = 'Masculine';
-}else if($pessoa['genero'] == 3){
+}else if($pessoa['genero'] == 2){
     $genero = 'Feminine';
-}else if($pessoa['genero'] == 4){
+}else if($pessoa['genero'] == 3){
     $genero = 'Other';
 }
 
@@ -33,6 +33,7 @@ if($pessoa['genero'] == 0){
     <?php 
     if($id == $_SESSION['id']){
         echo('<a id="bautor" href="27_editprofile.php"><b>Edit Profile</b></a>');
+        echo('<a href="">Trocar senha</a>');
     }
     ?>
 

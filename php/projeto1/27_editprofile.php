@@ -1,5 +1,6 @@
 <?php
-session_start();
+include_once('17_connection.php');
+include_once('25_headerinfo.php'); 
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -12,28 +13,30 @@ session_start();
 </head>
 <body>
 
-    <form action="16_signup_back.php" method="POST" enctype="multipart/form-data">
+    <?php 
+    include_once('24_header.php');
+    ?>
+
+    <form action="29_editprofile_back.php" method="POST" enctype="multipart/form-data">
         <h2>Edit Your Account</h2>
         <span>name</span> 
-        <input type="text" name="nome" value="<?= $_SESSION['old']['nome'] ?? '' ?>"> <br>
+        <input type="text" name="nome" value="<?= $usuario['nome'] ?>"> <br>
         <span>email</span>
-        <input type="email" name="email" value="<?= $_SESSION['old']['email'] ?? '' ?>"> <br>
+        <input type="email" name="email" value="<?= $usuario['email'] ?>"> <br>
         <span>birthday</span> 
-        <input type="date" name="nascimento" value="<?= $_SESSION['old']['date'] ?? '' ?>"> <br>
+        <input type="date" name="nascimento" value="<?= $usuario['nascimento'] ?>"> <br>
         <span>genre</span>
-        <select name="genero" id="" value="<?= $_SESSION['old']['genero'] ?? '' ?>">
-            <option>do not say</option>
-            <option>masculine</option>
-            <option>feminine</option>
-            <option>other</option>
+        <select name="genero" id="">
+            <option value="0" <?= $usuario['genero'] == 0 ? "selected" : "" ?>>do not say</option>
+            <option value="1" <?= $usuario['genero'] == 1 ? "selected" : "" ?>>masculine</option>
+            <option value="2" <?= $usuario['genero'] == 2 ? "selected" : "" ?>>feminine</option>
+            <option value="3" <?= $usuario['genero'] == 3 ? "selected" : "" ?>>other</option>
         </select> <br>
         <span>profile picture</span>
-        <input type="file" name="foto" value="<?= $_SESSION['old']['foto'] ?? '' ?>" accept="image/*"> <br>
-        <span>password</span>
-        <input type="password" name="senha" value="<?= $_SESSION['old']['senha'] ?? '' ?>"> <br>
-        <span>confirm password</span>
-        <input type="password" name="confsenha" value="<?= $_SESSION['old']['confsenha'] ?? '' ?>">
-        <button type="submit">Sign Up</button>
+        <input type="file" name="foto" accept="image/*" value="<?= $usuario['foto'] ?>"> <br>
+        <span>current password</span>
+        <input type="password" name="senha">
+        <button type="submit">Edit</button>
     </form>
 
     <div class="errorbox">
