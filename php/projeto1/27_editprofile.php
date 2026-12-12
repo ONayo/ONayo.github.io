@@ -33,7 +33,7 @@ include_once('25_headerinfo.php');
             <option value="3" <?= $usuario['genero'] == 3 ? "selected" : "" ?>>other</option>
         </select> <br>
         <span>profile picture</span>
-        <input type="file" name="foto" accept="image/*" value="<?= $usuario['foto'] ?>"> <br>
+        <input type="file" name="foto" accept="image/*"> <br>
         <span>current password</span>
         <input type="password" name="senha">
         <button type="submit">Edit</button>
@@ -47,7 +47,6 @@ include_once('25_headerinfo.php');
                 }
             }
             unset($_SESSION['erros']);
-            unset($_SESSION['old']);
         ?>
     </div>
 

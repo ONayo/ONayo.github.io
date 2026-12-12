@@ -19,8 +19,14 @@ $limiteantigo = (new Datetime())->modify('-110 years');
 $limitenovo = (new Datetime())->modify('-10 years');
 $hoje = new Datetime();
 
+# consultas no banco
+
 $sql = "SELECT * FROM contas WHERE email = '$email'";
 $resultado_email = $conexao->query($sql);
+
+$sql = "SELECT * FROM contas WHERE ID = '$id'";
+$resultado = $conexao->query($sql);
+$usuario = $resultado->fetch_assoc();
 
 if( empty($nome) ){
     $erros[] = 'No name <br>';
@@ -31,7 +37,9 @@ if ( strlen($nome) < 3 ){
 if( empty($email) ){
     $erros[] = 'No email <br>';
 }
-//if( $resultado_email->num_rows > 0){    $erros[] = 'This email have been used before <br>';}
+if( $resultado_email->num_rows > 0 && $email != $usuario['email']){
+    $erros[] = 'This email have been used before <br>';
+    }
 if( empty($nascimento) ){
     $erros[] = 'No birth date <br>';
 }
@@ -44,15 +52,22 @@ if( $data < $limiteantigo){
     $erros[] = 'Too old <br>';
 }
 
+$foto_atual = $usuario['foto'];
+if( !empty($_FILES['foto']['name']) ){
+    $nome_foto = $_FILES['foto']['name'];
+    $temporario = $_FILES['foto']['tmp_name'];
+    $extensao = pathinfo($nome_foto, PATHINFO_EXTENSION);
+    $novo_nome = uniqid().'.'.$extensao;
+    move_uploaded_file($temporario, 'photo_data/'.$novo_nome);
+    $foto_atual = $novo_nome;
+}
+
 # editar
 
-$sql = "SELECT * FROM contas WHERE ID = 'id'";
-$resultado = $conexao->query($sql);
-$usuario = $resultado->fetch_assoc();
+ if( !password_verify($senha, $usuario['senha']) ){
 
- if( !password_verify($senha, $usuario['senha'])){
-
-    echo($usuario['senha']);
+    $_SESSION['erros'] = ['Wrong password'];
+    header('Location: 27_editprofile.php');
 
  }else if( empty($erros) ){
 
@@ -60,7 +75,8 @@ $usuario = $resultado->fetch_assoc();
             nome = '$nome', 
             email = '$email', 
             nascimento = '$nascimento', 
-            genero = '$genero' 
+            genero = '$genero',
+            foto = '$foto_atual' 
             WHERE ID = '$id'";
     $conexao->query($sql);
 
@@ -68,6 +84,9 @@ $usuario = $resultado->fetch_assoc();
 
  }else{
 
+    $_SESSION['erros'] = $erros;
+    header('Location: 27_editprofile.php');
+ 
  }
 
 
